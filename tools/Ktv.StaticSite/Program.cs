@@ -33,6 +33,7 @@ async Task<byte[]> Fetch(string path)
     Directory.CreateDirectory(Path.GetDirectoryName(file)!);
     await File.WriteAllBytesAsync(file, bytes);
     files++;
+
     return bytes;
 }
 
@@ -40,7 +41,7 @@ T Parse<T>(byte[] bytes) => JsonSerializer.Deserialize<T>(bytes, ReeloJson.Optio
 
 var manifest = Parse<ManifestV2>(await Fetch(Routes.Manifest));
 var problems = ReeloValidator.Validate(manifest).ToList();
-await Fetch(Routes.ManifestV1);
+var manifestV1 = Parse<ManifestV1>(await Fetch(Routes.ManifestV1));
 
 // Вариант-дополнение с теми же адресами: свой пункт бокового меню и ряды на главной сразу после установки,
 // без выбора в «Профиль → Источник по умолчанию».
@@ -53,6 +54,10 @@ var extension = manifest with
 };
 problems.AddRange(ReeloValidator.Validate(extension));
 await File.WriteAllBytesAsync(Path.Combine(output, "manifest.ext.json"), JsonSerializer.SerializeToUtf8Bytes(extension, ReeloJson.Options));
+files++;
+// То же дополнение в формате reeloSource: 1 (как эталонный server.mjs Reelo) — короткий адрес demo/v1.json.
+var extensionV1 = manifestV1 with { Id = manifestV1.Id + ".menu1", Name = manifestV1.Name + " (v1)", Kind = "extension" };
+await File.WriteAllBytesAsync(Path.Combine(output, "v1.json"), JsonSerializer.SerializeToUtf8Bytes(extensionV1, ReeloJson.Options));
 files++;
 await Fetch(Routes.Icon);
 
