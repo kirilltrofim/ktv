@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Ядро KTV: DTO контракта Reelo v2, маппинг, валидатор лимитов, схема ID, шифрование токенов, маскирование, агрегатор модулей.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ktv.Modules.Abstractions\Ktv.Modules.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ktv.Tests" />
+  </ItemGroup>
+</Project>

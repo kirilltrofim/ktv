@@ -1,0 +1,6 @@
+[
+  { "id": 101, "title": "Матрица", "original_title": "The Matrix", "year": 1999, "poster": "http://thumbs.filmix.example/posters/101.jpg", "quality": "1080", "section": 0 },
+  { "id": "102", "title": "Начало", "original_title": "Inception", "year": "2010", "poster": "//thumbs.filmix.example/posters/102.jpg", "section": 0 },
+  { "id": 103, "title": "Без постера", "year": 2024, "section": 0 },
+  { "id": "bad-id", "title": "Отбросится: id не число" }
+]

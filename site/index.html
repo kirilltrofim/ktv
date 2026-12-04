@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTV — плагин для Reelo</title>
+<link rel="icon" href="demo/icon.png">
+<style>
+  :root { color-scheme: light dark; --accent: #6d4aed; }
+  body { font: 17px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; }
+  header { display: flex; gap: 16px; align-items: center; }
+  header img { width: 64px; height: 64px; }
+  h1 { margin: 0; }
+  code, .url { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: color-mix(in srgb, currentColor 8%, transparent); padding: 2px 6px; border-radius: 6px; }
+  .url { display: block; padding: 12px 14px; margin: 8px 0; word-break: break-all; font-size: 15px; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  .muted { opacity: .7; font-size: 15px; }
+  section { margin-top: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="demo/icon.png" alt="">
+  <div><h1>KTV</h1><div class="muted">HTTP-плагин для Reelo: ваши онлайн-кинотеатры в одном источнике</div></div>
+</header>
+
+<section>
+  <h2>Демо-версия</h2>
+  <p>Статический демо-каталог (вымышленные фильмы и сериалы, тестовое видео), чтобы проверить, как Reelo показывает KTV.
+     Поиска и входа в демо нет: GitHub Pages отдаёт только файлы.</p>
+  <span class="url" id="demo">demo/manifest.json</span>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('demo').textContent)">Скопировать</button>
+  <p>В Reelo: <b>Настройки → Плагины → По ссылке</b>, вставьте адрес и подтвердите.
+     Чтобы сделать KTV основным источником: <b>Профиль → Сменить источник</b>.</p>
+  <p class="muted">Запасной манифест в старом формате: <code>demo/manifest.v1.json</code>.
+     Проверить формат: <a href="https://reelo.ru/developers/#validator">валидатор Reelo</a>.</p>
+</section>
+
+<section>
+  <h2>Настоящий плагин (Filmix)</h2>
+  <p>Каталог, поиск, вход по коду и потоки Filmix работают на сервере (ASP.NET, .NET 11), а не на Pages.
+     Как развернуть — в <a href="https://github.com/kirilltrofim/ktv#деплой">README</a>.</p>
+</section>
+
+<script>
+  for (const id of ['demo']) {
+    const el = document.getElementById(id);
+    el.textContent = new URL(el.textContent, location.href).href;
+  }
+</script>
+</body>
+</html>

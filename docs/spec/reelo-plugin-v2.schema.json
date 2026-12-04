@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reelo.ru/schemas/reelo-plugin-v2.schema.json",
+  "title": "Reelo Plugin Manifest v2 (reeloPlugin: 2)",
+  "type": "object",
+  "required": ["reeloPlugin", "id", "name", "capabilities"],
+  "additionalProperties": true,
+  "properties": {
+    "reeloPlugin": {
+      "const": 2,
+      "description": "Protocol version (must be 2)."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+      "not": {
+        "enum": [
+          "constructor", "prototype", "__proto__", "hasownproperty",
+          "isprototypeof", "propertyisenumerable", "tostring",
+          "tolocalestring", "valueof", "__definegetter__",
+          "__definesetter__", "__lookupgetter__", "__lookupsetter__"
+        ]
+      }
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "description": { "type": "string", "maxLength": 240 },
+    "version": { "type": "string", "maxLength": 40 },
+    "author": { "type": "string", "maxLength": 60 },
+    "homepage": { "type": "string", "format": "uri" },
+    "icon": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "kids": { "type": "boolean", "default": false },
+    "runtime": {
+      "type": "string",
+      "enum": ["http"],
+      "default": "http"
+    },
+    "ttl": {
+      "type": "integer",
+      "minimum": 300,
+      "maximum": 86400,
+      "default": 3600
+    },
+    "auth": {
+      "type": "object",
+      "required": ["type", "start", "poll"],
+      "properties": {
+        "type": { "const": "device-code" },
+        "start": { "type": "string", "minLength": 1 },
+        "poll": { "type": "string", "minLength": 1 }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["key", "type", "title"],
+        "properties": {
+          "key": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,31}$" },
+          "type": { "type": "string", "enum": ["text", "secret", "url", "toggle", "select"] },
+          "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "hint": { "type": "string", "maxLength": 160 },
+          "required": { "type": "boolean", "default": false },
+          "default": { "type": ["string", "boolean"] },
+          "options": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "required": ["id", "title"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+                "title": { "type": "string", "minLength": 1, "maxLength": 80 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "streams": {
+          "type": "object",
+          "required": ["list"],
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["movie", "serial"] },
+              "uniqueItems": true
+            },
+            "available": { "type": "string", "minLength": 1 },
+            "list": { "type": "string", "minLength": 1 },
+            "resolve": { "type": "string", "minLength": 1 },
+            "freshStreams": { "type": "boolean" },
+            "lazy": { "type": "boolean", "default": true }
+          }
+        },
+        "torrents": {
+          "type": "object",
+          "required": ["search"],
+          "properties": {
+            "types": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["movie", "serial"] },
+              "uniqueItems": true
+            },
+            "search": { "type": "string", "minLength": 1 }
+          }
+        },
+        "catalog": {
+          "type": "object",
+          "properties": {
+            "primaryCandidate": { "type": "boolean", "default": false },
+            "rows": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "items"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$" },
+                  "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+                  "items": { "type": "string", "minLength": 1 },
+                  "home": { "type": "string", "enum": ["movies", "series", "popular", "topRated"] },
+                  "card": { "type": "string", "enum": ["landscape"] }
+                }
+              }
+            },
+            "sections": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "url"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$" },
+                  "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+                  "url": { "type": "string", "minLength": 1 },
+                  "type": { "type": "string", "enum": ["movie", "serial", "other"] },
+                  "icon": { "type": "string", "enum": ["movies", "series", "display", "video", "buffer", "audio", "cartoons"] },
+                  "filters": { "type": ["string", "array"] }
+                }
+              }
+            },
+            "search": { "type": "string" },
+            "item": { "type": "string" },
+            "freshStreams": { "type": "boolean" },
+            "progress": { "type": "string" },
+            "resume": { "type": "string" },
+            "subscription": { "type": "string" },
+            "library": {
+              "type": "object",
+              "properties": {
+                "watching": { "type": "string" },
+                "subscriptions": { "type": "string" }
+              }
+            },
+            "saves": {
+              "type": "object",
+              "required": ["list", "set"],
+              "properties": {
+                "list": { "type": "string" },
+                "set": { "type": "string" },
+                "like": { "type": "string" }
+              }
+            }
+          }
+        },
+        "subtitles": {
+          "type": "object",
+          "required": ["list"],
+          "properties": {
+            "list": { "type": "string", "minLength": 1 }
+          }
+        },
+        "skips": {
+          "type": "object",
+          "required": ["list"],
+          "properties": {
+            "list": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
