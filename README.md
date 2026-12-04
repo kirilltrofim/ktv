@@ -123,6 +123,10 @@ dotnet run --project tools/FilmixProbe          # --guest без входа, --q
 Ответы с замаскированными токенами сохранятся в `tests/fixtures/filmix/*.json`, тесты `RealFixtureTests` сразу проверят
 по ним маппинг. Сессия зонда — в `.probe-session.json` (в `.gitignore`).
 
+## Ветки
+
+GitFlow: `main` (релизы, Pages), `develop` (интеграция), `feature/*` (задачи). Подробно в [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Статус фазы 1 (Filmix)
 
 - [x] Манифест v2 (проходит JSON Schema Reelo и правила валидатора), запасной v1
