@@ -20,8 +20,12 @@ await using var factory = new WebApplicationFactory<Ktv.Api.ApiAssemblyMarker>()
 using var http = factory.CreateClient();
 var files = 0;
 
+// KTV_PUBLIC_URL (адрес папки на хостинге) делает адреса в манифесте абсолютными; локально обходим их по пути.
+var publicUrl = Environment.GetEnvironmentVariable("KTV_PUBLIC_URL")?.TrimEnd('/');
+
 async Task<byte[]> Fetch(string path)
 {
+    if (publicUrl is { Length: > 0 } && path.StartsWith(publicUrl + "/", StringComparison.Ordinal)) path = path[(publicUrl.Length + 1)..];
     using var response = await http.GetAsync(path);
     var bytes = await response.Content.ReadAsByteArrayAsync();
     if (!response.IsSuccessStatusCode) throw new InvalidOperationException($"{path} -> {(int)response.StatusCode}: {System.Text.Encoding.UTF8.GetString(bytes)}");
