@@ -18,6 +18,12 @@ public sealed record ManifestV2
     public bool Kids { get; init; }
     public string Runtime { get; init; } = "http";
     public int Ttl { get; init; } = 3600;
+    /// <summary>
+    /// <c>content-source</c> | <c>extension</c>. В схеме v2 нет (там <c>catalog.primaryCandidate</c>), но живая
+    /// страница reelo.ru/developers выбирает тип плагина по <c>kind</c>; схема допускает доп. поля.
+    /// </summary>
+    // TODO: verify spec — без kind v2-плагин не попал в «Профиль → Источник по умолчанию» (ТВ, 2026-12-04).
+    public string? Kind { get; init; }
     public AuthDto? Auth { get; init; }
     public IReadOnlyList<SettingDto>? Settings { get; init; }
     public required CapabilitiesDto Capabilities { get; init; }

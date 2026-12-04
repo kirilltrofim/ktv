@@ -72,6 +72,7 @@ ASPNETCORE_URLS=http://0.0.0.0:8080 KTV_MODULES=fmx,demo dotnet run --project sr
 | `KTV_PUBLIC_URL` | — | внешний адрес; задан — адреса в манифесте абсолютные |
 | `KTV_KEYS` | эфемерный | ключи токенов `kid:base64(32 байта)`, через `;` для ротации |
 | `KTV_ACTIVE_KEY` | первый | каким ключом шифровать новые токены |
+| `KTV_PRIMARY` | `true` | `true` — основной источник (в Reelo: Профиль → Сменить источник); `false` — дополнение со своим пунктом меню |
 | `KTV_TTL` | `3600` | кэш рядов в Reelo, 300..86400 |
 | `KTV_RATE_LIMIT_PER_MINUTE` | `300` | запросов в минуту с одного IP |
 | `KTV_FILMIX_HOSTS` | `https://filmixapp.cyou/api/v2/,http://…` | зеркала API |

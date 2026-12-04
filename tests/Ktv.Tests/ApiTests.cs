@@ -263,4 +263,27 @@ public sealed class DemoModuleTests : IDisposable
         }
         Assert.Equal(HttpStatusCode.NotFound, (await http.PostAsJsonAsync("/auth/start", new { })).StatusCode);
     }
+
+    [Fact]
+    public async Task Primary_false_makes_plugin_an_extension()
+    {
+        using var factory = _factory.WithWebHostBuilder(b => b.UseSetting("PRIMARY", "false"));
+        using var http = factory.CreateClient();
+        var v2 = JsonSerializer.Deserialize<ManifestV2>(await http.GetStringAsync("/manifest.json"), ReeloJson.Options)!;
+        Assert.False(v2.Capabilities.Catalog!.PrimaryCandidate);
+        Assert.Equal("extension", v2.Kind);
+        Assert.NotEmpty(v2.Capabilities.Catalog.Sections!);
+        Assert.Empty(ReeloValidator.Validate(v2));
+        using var v1 = JsonDocument.Parse(await http.GetStringAsync("/manifest.v1.json"));
+        Assert.Equal("extension", v1.RootElement.GetProperty("kind").GetString());
+    }
+
+    [Fact]
+    public async Task Primary_is_default()
+    {
+        using var http = _factory.CreateClient();
+        var v2 = JsonSerializer.Deserialize<ManifestV2>(await http.GetStringAsync("/manifest.json"), ReeloJson.Options)!;
+        Assert.True(v2.Capabilities.Catalog!.PrimaryCandidate);
+        Assert.Equal("content-source", v2.Kind);
+    }
 }

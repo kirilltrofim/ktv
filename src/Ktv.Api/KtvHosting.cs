@@ -19,6 +19,7 @@ public static class KtvHosting
             if (int.TryParse(config["TTL"], out var ttl)) o.Ttl = ttl;
             if (config["NAME"] is { Length: > 0 } name) o.Name = name;
             if (config["VERSION"] is { Length: > 0 } version) o.Version = version;
+            if (bool.TryParse(config["PRIMARY"], out var primary)) o.Primary = primary;
             if (bool.TryParse(config["ENABLE_SEARCH"], out var search)) o.EnableSearch = search;
             if (bool.TryParse(config["ENABLE_AUTH"], out var auth)) o.EnableAuth = auth;
         });

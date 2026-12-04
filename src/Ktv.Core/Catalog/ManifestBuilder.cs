@@ -24,12 +24,13 @@ public sealed class ManifestBuilder(ModuleRegistry registry, IOptions<KtvOptions
             Homepage = O.Homepage,
             Icon = Url(Routes.Icon),
             Ttl = Math.Clamp(O.Ttl, 300, 86400),
+            Kind = O.Primary && sections.Count > 0 ? "content-source" : "extension",
             Auth = AuthDto(),
             Capabilities = new CapabilitiesDto
             {
                 Catalog = new CatalogCapabilityDto
                 {
-                    PrimaryCandidate = sections.Count > 0,
+                    PrimaryCandidate = O.Primary && sections.Count > 0,
                     Rows = rows,
                     Sections = sections,
                     Search = SearchUrl(),
@@ -52,7 +53,7 @@ public sealed class ManifestBuilder(ModuleRegistry registry, IOptions<KtvOptions
             Homepage = O.Homepage,
             Icon = Url(Routes.Icon),
             Ttl = Math.Clamp(O.Ttl, 300, 86400),
-            Kind = sections.Count > 0 ? "content-source" : "extension",
+            Kind = O.Primary && sections.Count > 0 ? "content-source" : "extension",
             Rows = rows,
             Catalog = sections,
             Search = SearchUrl(),

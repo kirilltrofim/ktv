@@ -37,6 +37,19 @@ T Parse<T>(byte[] bytes) => JsonSerializer.Deserialize<T>(bytes, ReeloJson.Optio
 var manifest = Parse<ManifestV2>(await Fetch(Routes.Manifest));
 var problems = ReeloValidator.Validate(manifest).ToList();
 await Fetch(Routes.ManifestV1);
+
+// Вариант-дополнение с теми же адресами: свой пункт бокового меню и ряды на главной сразу после установки,
+// без выбора в «Профиль → Источник по умолчанию».
+var extension = manifest with
+{
+    Id = manifest.Id + ".menu",
+    Name = manifest.Name + " (меню)",
+    Kind = "extension",
+    Capabilities = manifest.Capabilities with { Catalog = manifest.Capabilities.Catalog! with { PrimaryCandidate = false } },
+};
+problems.AddRange(ReeloValidator.Validate(extension));
+await File.WriteAllBytesAsync(Path.Combine(output, "manifest.ext.json"), JsonSerializer.SerializeToUtf8Bytes(extension, ReeloJson.Options));
+files++;
 await Fetch(Routes.Icon);
 
 var itemIds = new SortedSet<string>(StringComparer.Ordinal);

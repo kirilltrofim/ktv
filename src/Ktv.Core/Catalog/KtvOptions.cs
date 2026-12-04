@@ -22,6 +22,11 @@ public sealed class KtvOptions
     public string? PublicUrl { get; set; }
     /// <summary>Кэш рядов в Reelo, секунды (300..86400).</summary>
     public int Ttl { get; set; } = 3600;
+    /// <summary>
+    /// Предлагать плагин как основной источник профиля (<c>KTV_PRIMARY</c>, по умолчанию <c>true</c>).
+    /// <c>false</c> — дополнение: свой пункт бокового меню и ряды на главной сразу после установки.
+    /// </summary>
+    public bool Primary { get; set; } = true;
     /// <summary>Объявлять поиск.</summary>
     public bool EnableSearch { get; set; } = true;
     /// <summary>Объявлять вход (если есть модуль с входом).</summary>
