@@ -1,0 +1,17 @@
+# Добавить в существующий Caddyfile на VPS и выполнить: caddy reload (или docker exec <caddy> caddy reload --config /etc/caddy/Caddyfile)
+# Если Caddy сам в Docker, вместо 127.0.0.1 укажите host.docker.internal (с extra_hosts: "host.docker.internal:host-gateway").
+ktv.example.org {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8091
+	log {
+		format filter {
+			wrap console
+			fields {
+				request>uri query {
+					delete *
+				}
+				request>headers>Authorization delete
+			}
+		}
+	}
+}

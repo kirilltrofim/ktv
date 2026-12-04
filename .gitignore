@@ -12,3 +12,4 @@ _site/
 tools/FilmixProbe/out/
 .env
 !deploy/.env.example
+ktv.env

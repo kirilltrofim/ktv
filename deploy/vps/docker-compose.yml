@@ -1,0 +1,18 @@
+# KTV на VPS рядом с другими сервисами. Порт слушается только на 127.0.0.1,
+# наружу его отдаёт уже работающий reverse proxy (Caddy или nginx) по поддомену.
+# .env (тег образа и порт) читает compose, ktv.env (настройки и ключи) получает приложение.
+# Оба файла и этот compose кладёт сюда деплой из GitHub Actions (.github/workflows/deploy.yml).
+name: ktv
+
+services:
+  ktv:
+    image: ghcr.io/kirilltrofim/ktv:${KTV_TAG:-latest}
+    restart: unless-stopped
+    env_file: ktv.env
+    ports:
+      - "127.0.0.1:${KTV_PORT:-8091}:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
