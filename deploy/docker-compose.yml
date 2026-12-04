@@ -5,6 +5,8 @@ services:
     image: ktv
     restart: unless-stopped
     env_file: .env
+    volumes:
+      - ktv_data:/app/data # сессии Kinopub (SQLite)
     expose:
       - "8080"
 
@@ -25,5 +27,6 @@ services:
       - ktv
 
 volumes:
+  ktv_data:
   caddy_data:
   caddy_config:

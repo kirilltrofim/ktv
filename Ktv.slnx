@@ -5,6 +5,7 @@
     <Project Path="src/Ktv.Modules.Abstractions/Ktv.Modules.Abstractions.csproj" />
     <Project Path="src/Ktv.Modules.Demo/Ktv.Modules.Demo.csproj" />
     <Project Path="src/Ktv.Modules.Filmix/Ktv.Modules.Filmix.csproj" />
+    <Project Path="src/Ktv.Modules.Kinopub/Ktv.Modules.Kinopub.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/FilmixProbe/FilmixProbe.csproj" />

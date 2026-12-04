@@ -1,0 +1,7 @@
+{
+  "files": [
+    { "codec": "h264", "w": 1920, "h": 1080, "quality": "1080p", "quality_id": 3, "file": "/b/x.mp4",
+      "urls": { "http": "https://cdn.example/tok/x.mp4", "hls": "https://cdn.example/tok/x/hls.m3u8", "hls4": "https://cdn.example/tok/x/hls4.m3u8", "hls2": "https://cdn.example/tok/x/hls2.m3u8" } }
+  ],
+  "subtitles": [ { "lang": "eng", "shift": 0, "embed": true, "file": "/a/1.srt", "url": "https://cdn.example/tok/1.srt" } ]
+}

@@ -46,6 +46,7 @@ Settings → Secrets and variables → Actions → **New repository secret**:
 | `KTV_PUBLIC_URL` | `https://ktv.<ваш-домен>` |
 | `KTV_KEYS` | `k1:` + вывод `openssl rand -base64 32` |
 | `KTV_ACTIVE_KEY` | `k1` (необязательно) |
+| `KTV_KINOPUB_CLIENT_ID`, `KTV_KINOPUB_CLIENT_SECRET` | ключи Kinopub, когда придут (вместе с переменной `KTV_MODULES=fmx,kpub`) |
 
 Необязательные переменные (вкладка Variables): `KTV_PORT` (по умолчанию `8091`), `KTV_DIR` (`/opt/ktv`),
 `KTV_MODULES` (`fmx`; `fmx,demo` добавит демо-каталог).

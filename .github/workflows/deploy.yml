@@ -76,6 +76,8 @@ jobs:
           KTV_ACTIVE_KEY: ${{ secrets.KTV_ACTIVE_KEY || 'k1' }}
           KTV_PUBLIC_URL: ${{ secrets.KTV_PUBLIC_URL }}
           KTV_MODULES: ${{ vars.KTV_MODULES || 'fmx' }}
+          KTV_KINOPUB_CLIENT_ID: ${{ secrets.KTV_KINOPUB_CLIENT_ID }}
+          KTV_KINOPUB_CLIENT_SECRET: ${{ secrets.KTV_KINOPUB_CLIENT_SECRET }}
         run: |
           test -n "$KTV_KEYS" || { echo "::error::Нужен секрет KTV_KEYS"; exit 1; }
           test -n "$KTV_PUBLIC_URL" || { echo "::error::Нужен секрет KTV_PUBLIC_URL"; exit 1; }
@@ -87,6 +89,10 @@ jobs:
             echo "KTV_KEYS=$KTV_KEYS"
             echo "KTV_ACTIVE_KEY=$KTV_ACTIVE_KEY"
             echo "KTV_MODULES=$KTV_MODULES"
+            if [ -n "$KTV_KINOPUB_CLIENT_ID" ]; then
+              echo "KTV_KINOPUB_CLIENT_ID=$KTV_KINOPUB_CLIENT_ID"
+              echo "KTV_KINOPUB_CLIENT_SECRET=$KTV_KINOPUB_CLIENT_SECRET"
+            fi
           } | ssh vps "umask 077 && cat > '$KTV_DIR/ktv.env'"
 
       - name: Pull and restart

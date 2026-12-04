@@ -60,3 +60,15 @@ quality, finished, in_watchlist/subscribed, posters {small,medium,big}, trailer,
 - Маркеров интро/титров в API нет → `skips` для Kinopub не реализуем.
 - Субтитры внешние (`url` .srt) — Reelo принимает `srt`? В `item.subtitles` формат не указан явно — `TODO: verify spec`
   (в capability `subtitles` есть `format: vtt|srt`).
+
+## Реализация в KTV (модуль `kpub`)
+
+- Код: `src/Ktv.Modules.Kinopub`, тесты на WireMock: `tests/Ktv.Tests/KinopubTests.cs`, фикстуры — синтетические
+  по этой доке (`tests/fixtures/kinopub/synthetic`), живые снимем после получения `client_id`/`client_secret`.
+- Вход: device flow → сессия в SQLite (`ISessionStore`, значения AES-GCM, ключ строки = SHA-256 от id сессии);
+  в токене Reelo только id сессии. На 401 — одно обновление refresh (ротация, по одному на сессию) и повтор;
+  отклонённый refresh удаляет сессию → Reelo получает 401 и просит войти заново.
+- Без входа ряды и разделы пустые (проверка Reelo перед установкой проходит с предупреждением).
+- Потоки: `files[]` карточки (без `nolinks`), предпочтение HLS4 (все аудиодорожки в одном потоке); фильм без файлов
+  → `media-links?mid=`. Серии без файлов пока пропускаются — `TODO: verify live`, когда `nolinks` станет по умолчанию.
+- Не сделано: жанры/страны как фильтры, `progress`/`library`/`saves`, внешние субтитры.

@@ -3,6 +3,7 @@ using Ktv.Core.Catalog;
 using Ktv.Core.Security;
 using Ktv.Modules.Demo;
 using Ktv.Modules.Filmix;
+using Ktv.Modules.Kinopub;
 using Microsoft.AspNetCore.HttpOverrides;
 
 namespace Ktv.Api;
@@ -48,11 +49,21 @@ public static class KtvHosting
                         if (int.TryParse(config["FILMIX_QUALITIES_PER_VOICE"], out var q)) o.QualitiesPerVoice = q;
                     });
                     break;
+                case KinopubModule.ModuleKey:
+                    services.AddKinopubModule(o =>
+                    {
+                        o.ClientId = config["KINOPUB_CLIENT_ID"];
+                        o.ClientSecret = config["KINOPUB_CLIENT_SECRET"];
+                        if (config["KINOPUB_API"] is { Length: > 0 } api) o.ApiBase = api;
+                        if (config["KINOPUB_SESSIONS"] is { Length: > 0 } path) o.SessionsPath = path;
+                        if (int.TryParse(config["KINOPUB_PER_PAGE"], out var perPage) && perPage is >= 1 and <= 50) o.PerPage = perPage;
+                    });
+                    break;
                 case DemoModule.ModuleKey:
                     services.AddDemoModule();
                     break;
                 default:
-                    throw new InvalidOperationException($"KTV_MODULES: неизвестный модуль '{module}'. Доступны: fmx, demo.");
+                    throw new InvalidOperationException($"KTV_MODULES: неизвестный модуль '{module}'. Доступны: fmx, kpub, demo.");
             }
         }
 

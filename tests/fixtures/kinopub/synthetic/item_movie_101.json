@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "item": {
+    "id": 101, "title": "Тестовый фильм / Test Movie", "type": "movie", "year": 2024, "plot": "Описание тестового фильма.",
+    "imdb": 1234567, "imdb_rating": 7.4, "kinopoisk_rating": 7.1, "duration": { "average": 6000, "total": 6000 },
+    "genres": [ { "id": 1, "title": "Комедия" } ], "countries": [ { "id": 1, "title": "США" } ],
+    "posters": { "big": "https://cdn.example/p/big/101.jpg" },
+    "videos": [
+      {
+        "id": 9001, "number": 1, "title": "", "thumbnail": "https://cdn.example/t/9001.jpg", "duration": 6000,
+        "audios": [ { "id": 1, "index": 1, "codec": "aac", "channels": 2, "lang": "rus", "type": { "id": 2, "title": "Многоголосый", "short_title": "MVO" }, "author": { "id": 1, "title": "Видеосервис" } } ],
+        "files": [
+          { "w": 1280, "h": 534, "quality": "720p", "url": { "http": "https://cdn.example/tok/720.mp4", "hls": "https://cdn.example/tok/720/hls.m3u8", "hls4": "https://cdn.example/tok/720/hls4.m3u8" } },
+          { "w": 1920, "h": 800, "quality": "1080p", "url": { "http": "https://cdn.example/tok/1080.mp4", "hls4": "https://cdn.example/tok/1080/hls4.m3u8" } }
+        ]
+      }
+    ]
+  }
+}

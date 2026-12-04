@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Модуль KTV для Kinopub (API v1.3, OAuth2 device flow, см. docs/kinopub-api.md).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ktv.Modules.Abstractions\Ktv.Modules.Abstractions.csproj" />
+    <ProjectReference Include="..\Ktv.Core\Ktv.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ktv.Tests" />
+  </ItemGroup>
+</Project>

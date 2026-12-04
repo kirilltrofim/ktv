@@ -8,6 +8,7 @@
     <ProjectReference Include="..\Ktv.Core\Ktv.Core.csproj" />
     <ProjectReference Include="..\Ktv.Modules.Filmix\Ktv.Modules.Filmix.csproj" />
     <ProjectReference Include="..\Ktv.Modules.Demo\Ktv.Modules.Demo.csproj" />
+    <ProjectReference Include="..\Ktv.Modules.Kinopub\Ktv.Modules.Kinopub.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Ktv.Tests" />

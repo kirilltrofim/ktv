@@ -13,9 +13,11 @@ Reelo рисует весь интерфейс сам, KTV только отда
 src/
   Ktv.Api/                  эндпоинты Reelo (тонкие), CORS, ProblemDetails, rate limit, иконка
   Ktv.Core/                 DTO Reelo, маппинг с обрезкой по лимитам, валидатор, ID-схема,
-                            AES-GCM токены с ротацией ключей, маскирование секретов, агрегатор модулей
+                            AES-GCM токены с ротацией ключей, маскирование секретов, агрегатор модулей,
+                            ISessionStore (SQLite) для сервисов с ротацией токенов
   Ktv.Modules.Abstractions/ IKtvModule + нейтральные модели (без DTO Reelo)
   Ktv.Modules.Filmix/       модуль fmx: зеркала API, отпечаток устройства, вход по коду, каталог, поиск, post → item
+  Ktv.Modules.Kinopub/      модуль kpub: OAuth2 device flow, сессии в SQLite с ротацией refresh, каталог, поиск, item
   Ktv.Modules.Demo/         модуль demo: вымышленный каталог с тестовым HLS (как эталонный server.mjs)
 tools/
   FilmixProbe/              зонд: вход по коду и съём реальных ответов Filmix в tests/fixtures/filmix
@@ -68,7 +70,7 @@ ASPNETCORE_URLS=http://0.0.0.0:8080 KTV_MODULES=fmx,demo dotnet run --project sr
 
 | Переменная | По умолчанию | Смысл |
 |---|---|---|
-| `KTV_MODULES` | `fmx` | модули через запятую: `fmx`, `demo` |
+| `KTV_MODULES` | `fmx` | модули через запятую: `fmx`, `kpub`, `demo` |
 | `KTV_PUBLIC_URL` | — | внешний адрес; задан — адреса в манифесте абсолютные |
 | `KTV_KEYS` | эфемерный | ключи токенов `kid:base64(32 байта)`, через `;` для ротации |
 | `KTV_ACTIVE_KEY` | первый | каким ключом шифровать новые токены |
@@ -79,6 +81,10 @@ ASPNETCORE_URLS=http://0.0.0.0:8080 KTV_MODULES=fmx,demo dotnet run --project sr
 | `KTV_FILMIX_SITE` | `https://filmix.my` | где вводить код (`/consoles`) |
 | `KTV_FILMIX_APK` | `2.2.10.0` | версия APK в отпечатке |
 | `KTV_FILMIX_QUALITIES_PER_VOICE` | `2` | качеств на озвучку (лимит 16 потоков) |
+| `KTV_KINOPUB_CLIENT_ID` / `KTV_KINOPUB_CLIENT_SECRET` | — | ключи приложения Kinopub (support@kino.pub), нужны для входа |
+| `KTV_KINOPUB_SESSIONS` | `data/ktv-sessions.db` | SQLite с сессиями Kinopub (access/refresh зашифрованы `KTV_KEYS`) |
+| `KTV_KINOPUB_API` | `https://api.service-kp.com/` | база API |
+| `KTV_KINOPUB_PER_PAGE` | `25` | элементов на страницу |
 
 Без `KTV_KEYS` ключ генерируется при старте и токены умирают при перезапуске — в проде задайте ключ:
 `openssl rand -base64 32`.
@@ -137,5 +143,11 @@ GitFlow: `main` (релизы, Pages), `develop` (интеграция), `featur
 - [x] Разделы, ряды, поиск, карточки фильма и сериала, сортировка
 - [x] Вход по коду, токены, маскирование, лимиты — покрыто тестами
 - [ ] Реальные фикстуры зондом и закрытие `TODO: verify live`
-- [ ] Проверка валидатором https://reelo.ru/developers/#validator на публичном адресе
+- [x] Проверка валидатором https://reelo.ru/developers/#validator (демо на Pages)
 - [ ] Воспроизведение на ТВ
+
+## Статус фазы 2 (Kinopub)
+
+- [x] Модуль `kpub` на WireMock: вход по коду, сессии с ротацией refresh, ряды, разделы, поиск, фильм и сериал
+- [ ] `client_id`/`client_secret` от support@kino.pub, живые фикстуры, закрытие `TODO: verify live`
+- [ ] Прогресс просмотра и списки (`progress`, `library`), фильтры по жанрам

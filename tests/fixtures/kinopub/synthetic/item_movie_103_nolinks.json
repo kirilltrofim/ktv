@@ -1,0 +1,7 @@
+{
+  "item": {
+    "id": 103, "title": "Фильм без ссылок", "type": "movie", "year": 2022,
+    "posters": { "big": "https://cdn.example/p/big/103.jpg" },
+    "videos": [ { "id": 9300, "number": 1, "title": "", "duration": 5000 } ]
+  }
+}
