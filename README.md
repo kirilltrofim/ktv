@@ -100,6 +100,9 @@ docker compose up -d --build        # ktv + Caddy с автоматически�
 
 Образ также публикуется CI в `ghcr.io/kirilltrofim/ktv:latest` (после мержа в `main`).
 
+**Свой VPS рядом с другими сервисами:** автодеплой из GitHub Actions по SSH, KTV на `127.0.0.1:8091` за существующим
+Caddy или nginx. Инструкция: [docs/deploy-vps.md](docs/deploy-vps.md).
+
 **Где хостить бесплатно** (API на ASP.NET, GitHub Pages его не запустит — там только статическое демо):
 
 | Вариант | Плюсы | Минусы |

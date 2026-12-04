@@ -1,0 +1,107 @@
+name: Deploy
+
+# Выкладка на VPS после зелёного CI в main. Без секрета VPS_HOST шаг пропускается.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+      KTV_DIR: ${{ vars.KTV_DIR || '/opt/ktv' }}
+      KTV_PORT: ${{ vars.KTV_PORT || '8091' }}
+      KTV_TAG: ${{ github.event.workflow_run.head_sha || github.sha }}
+    steps:
+      - name: Check secrets
+        id: check
+        run: |
+          if [ -z "$VPS_HOST" ]; then
+            echo "::notice::VPS_HOST не задан, деплой пропущен"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout deploy files (SHA-256)
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          git fetch -q --depth=1 origin "$KTV_TAG"
+          git checkout -q FETCH_HEAD
+
+      - name: SSH setup
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          if [ -n "$VPS_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::VPS_KNOWN_HOSTS не задан, ключ хоста берётся через ssh-keyscan"
+            ssh-keyscan -p "$VPS_PORT" "$VPS_HOST" > ~/.ssh/known_hosts 2>/dev/null
+          fi
+          cat > ~/.ssh/config <<CFG
+          Host vps
+            HostName $VPS_HOST
+            User $VPS_USER
+            Port $VPS_PORT
+            IdentityFile ~/.ssh/id_deploy
+            IdentitiesOnly yes
+          CFG
+
+      - name: Upload compose and .env
+        if: steps.check.outputs.skip != 'true'
+        env:
+          KTV_KEYS: ${{ secrets.KTV_KEYS }}
+          KTV_ACTIVE_KEY: ${{ secrets.KTV_ACTIVE_KEY || 'k1' }}
+          KTV_PUBLIC_URL: ${{ secrets.KTV_PUBLIC_URL }}
+          KTV_MODULES: ${{ vars.KTV_MODULES || 'fmx' }}
+        run: |
+          test -n "$KTV_KEYS" || { echo "::error::Нужен секрет KTV_KEYS"; exit 1; }
+          test -n "$KTV_PUBLIC_URL" || { echo "::error::Нужен секрет KTV_PUBLIC_URL"; exit 1; }
+          ssh vps "mkdir -p '$KTV_DIR' && chmod 700 '$KTV_DIR'"
+          scp -q deploy/vps/docker-compose.yml "vps:$KTV_DIR/docker-compose.yml"
+          printf 'KTV_TAG=%s\nKTV_PORT=%s\n' "$KTV_TAG" "$KTV_PORT" | ssh vps "cat > '$KTV_DIR/.env'"
+          {
+            echo "KTV_PUBLIC_URL=$KTV_PUBLIC_URL"
+            echo "KTV_KEYS=$KTV_KEYS"
+            echo "KTV_ACTIVE_KEY=$KTV_ACTIVE_KEY"
+            echo "KTV_MODULES=$KTV_MODULES"
+          } | ssh vps "umask 077 && cat > '$KTV_DIR/ktv.env'"
+
+      - name: Pull and restart
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | ssh vps "docker login ghcr.io -u '${{ github.actor }}' --password-stdin >/dev/null"
+          ssh vps "cd '$KTV_DIR' && docker compose pull -q && docker compose up -d --remove-orphans; rc=\$?; docker logout ghcr.io >/dev/null; exit \$rc"
+          ssh vps "docker image prune -f >/dev/null"
+
+      - name: Smoke test
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          for i in $(seq 1 15); do
+            if ssh vps "curl -fsS -o /dev/null http://127.0.0.1:$KTV_PORT/manifest.json"; then echo "manifest OK"; exit 0; fi
+            sleep 2
+          done
+          ssh vps "cd '$KTV_DIR' && docker compose logs --tail 50"
+          exit 1
