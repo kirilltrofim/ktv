@@ -1,0 +1,23 @@
+{
+  "id": 202, "title": "Матрица: Сериал", "original_title": "The Matrix Series", "year": 2021, "section": 7,
+  "poster": "https://thumbs.filmix.example/posters/202.jpg",
+  "short_story": "Сериал.",
+  "player_links": {
+    "movie": [],
+    "playlist": {
+      "1": {
+        "Дубляж": [
+          { "link": "https://nl202.cdn.filmix.example/s/OLDHASH/s/202_s01e01_%s.mp4", "qualities": [1080, 720, 480] },
+          { "link": "https://nl202.cdn.filmix.example/s/OLDHASH/s/202_s01e02_%s.mp4", "qualities": [1080, 720, 480] }
+        ],
+        "LostFilm": {
+          "1": { "link": "https://nl202.cdn.filmix.example/s/OLDHASH/s/202lf_s01e01_[720,480].mp4" },
+          "3": { "link": "https://nl202.cdn.filmix.example/s/OLDHASH/s/202lf_s01e03_[720,480].mp4" }
+        }
+      },
+      "Сезон 2": {
+        "Дубляж": [ { "link": "https://nl202.cdn.filmix.example/s/OLDHASH/s/202_s02e01_%s.mp4", "qualities": [720] } ]
+      }
+    }
+  }
+}

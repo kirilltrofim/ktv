@@ -1,0 +1,15 @@
+{
+  "id": 101, "title": "Матрица", "original_title": "The Matrix", "year": 1999, "section": 0,
+  "poster": "https://thumbs.filmix.example/posters/101.jpg",
+  "short_story": "<p>Хакер Нео узнаёт &laquo;правду&raquo; о мире.</p>",
+  "kp_rating": "8,5", "imdb_rating": 8.7,
+  "countries": ["США", "Австралия"], "categories": ["Фантастика", "Боевик"],
+  "player_links": {
+    "movie": [
+      { "translation": "Дубляж", "link": "https://nl201.cdn.filmix.example/s/OLDHASH/f/101_[480,720,1080].mp4" },
+      { "translation": "Оригинал", "link": "https://nl201.cdn.filmix.example/s/OLDHASH/f/101o_%s.mp4", "qualities": [2160, 1080, 720, 480] },
+      { "translation": "Только 4K", "link": "https://nl201.cdn.filmix.example/s/OLDHASH/f/101k_[2160].mp4" }
+    ],
+    "playlist": []
+  }
+}

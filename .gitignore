@@ -1,0 +1,14 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+*.swp
+TestResults/
+artifacts/
+_site/
+# локальная сессия зонда (содержит токен Filmix)
+.probe-session.json
+tools/FilmixProbe/out/
+.env
+!deploy/.env.example

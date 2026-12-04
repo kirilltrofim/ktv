@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>KTV — плагин для Reelo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:48px auto;padding:0 16px;color:#1f2937}code{background:#f3f4f6;padding:2px 6px;border-radius:4px}</style></head>
+<body>
+<h1>KTV</h1>
+<p>Плагин для Reelo. Добавьте в Reelo: <b>Настройки → Плагины → По ссылке</b> и укажите адрес манифеста этого сервера:</p>
+<p><code id="m">/manifest.json</code></p>
+<p>Запасной манифест в формате v1: <code>manifest.v1.json</code>.</p>
+<script>document.getElementById('m').textContent=new URL('manifest.json',location.href).href</script>
+</body></html>

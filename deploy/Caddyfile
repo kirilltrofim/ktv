@@ -1,0 +1,17 @@
+# HTTPS за Caddy: сертификат Let's Encrypt выпускается автоматически для KTV_DOMAIN.
+{$KTV_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy ktv:8080
+	# Логи Caddy без query string: Reelo не кладёт секреты в URL, но перестрахуемся.
+	log {
+		format filter {
+			wrap console
+			fields {
+				request>uri query {
+					delete *
+				}
+				request>headers>Authorization delete
+			}
+		}
+	}
+}

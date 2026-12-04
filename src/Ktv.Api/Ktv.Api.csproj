@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <Description>HTTP-плагин KTV для Reelo: эндпоинты контракта reeloPlugin: 2.</Description>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ktv.Core\Ktv.Core.csproj" />
+    <ProjectReference Include="..\Ktv.Modules.Filmix\Ktv.Modules.Filmix.csproj" />
+    <ProjectReference Include="..\Ktv.Modules.Demo\Ktv.Modules.Demo.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Ktv.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Демо-модуль KTV: вымышленный каталог с тестовым HLS-потоком (как эталонный server.mjs Reelo). Для проверки плагина без аккаунтов и для статической демо-версии на GitHub Pages.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ktv.Modules.Abstractions\Ktv.Modules.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

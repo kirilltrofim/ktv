@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Контракт модуля KTV: интерфейс IKtvModule и нейтральные модели контента (без DTO Reelo).</Description>
+  </PropertyGroup>
+</Project>

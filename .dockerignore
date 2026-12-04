@@ -1,0 +1,11 @@
+**/bin
+**/obj
+.git
+.github
+_site
+tests
+tools
+site
+docs
+.probe-session.json
+.env

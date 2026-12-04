@@ -1,0 +1,29 @@
+# Запуск: cp .env.example .env && отредактировать && docker compose up -d --build
+services:
+  ktv:
+    build: ..
+    image: ktv
+    restart: unless-stopped
+    env_file: .env
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      KTV_DOMAIN: ${KTV_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - ktv
+
+volumes:
+  caddy_data:
+  caddy_config:
